@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Stopwatch</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app">
+        <!-- Header -->
+        <header class="header">
+            <div class="container">
+                <h1 class="app-title">Precision Stopwatch</h1>
+                <div class="theme-toggle" id="theme-toggle" title="Toggle theme">
+                    <div class="toggle-icon"></div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Stopwatch -->
+        <main class="main">
+            <div class="container">
+                <!-- Stopwatch Display -->
+                <div class="stopwatch-display" id="stopwatch-display">
+                    <div class="time-display" id="time-display">
+                        <span class="time-hours">00</span>
+                        <span class="time-separator">:</span>
+                        <span class="time-minutes">00</span>
+                        <span class="time-separator">:</span>
+                        <span class="time-seconds">00</span>
+                        <span class="time-separator">.</span>
+                        <span class="time-milliseconds">000</span>
+                    </div>
+                    <div class="status-indicator" id="status-indicator">Ready</div>
+                </div>
+
+                <!-- Control Buttons -->
+                <div class="controls" id="controls">
+                    <button class="btn btn--primary btn-control btn-start" id="start-pause-btn" title="Start/Pause (Space)">
+                        <svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor">
+                            <path id="play-icon" d="M8 5v14l11-7z"/>
+                            <path id="pause-icon" d="M6 19h4V5H6v14zm8-14v14h4V5h-4z" style="display: none;"/>
+                        </svg>
+                        <span class="btn-text">Start</span>
+                    </button>
+                    
+                    <button class="btn btn--secondary btn-control btn-lap" id="lap-btn" title="Lap (L)" disabled>
+                        <svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M14.4 6L14 4H5v17h2v-7h5.6l.4 2h7V6z"/>
+                        </svg>
+                        <span class="btn-text">Lap</span>
+                    </button>
+                    
+                    <button class="btn btn--outline btn-control btn-reset" id="reset-btn" title="Reset (R)">
+                        <svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12 6v3l4-4-4-4v3c-4.42 0-8 3.58-8 8 0 1.57.46 3.03 1.24 4.26L6.7 14.8c-.45-.83-.7-1.79-.7-2.8 0-3.31 2.69-6 6-6zm6.76 1.74L17.3 9.2c.44.84.7 1.79.7 2.8 0 3.31-2.69 6-6 6v-3l-4 4 4 4v-3c4.42 0 8-3.58 8-8 0-1.57-.46-3.03-1.24-4.26z"/>
+                        </svg>
+                        <span class="btn-text">Reset</span>
+                    </button>
+                </div>
+
+                <!-- Statistics -->
+                <div class="statistics" id="statistics">
+                    <div class="stat-item">
+                        <span class="stat-label">Total Laps</span>
+                        <span class="stat-value" id="total-laps">0</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Average</span>
+                        <span class="stat-value" id="average-lap">--:--:--</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Best Lap</span>
+                        <span class="stat-value" id="best-lap">--:--:--</span>
+                    </div>
+                </div>
+
+                <!-- Lap Times Section -->
+                <div class="lap-section" id="lap-section">
+                    <div class="lap-header">
+                        <h2 class="lap-title">Lap Times</h2>
+                        <div class="lap-actions">
+                            <button class="btn btn--sm btn--outline" id="export-btn" title="Export laps">
+                                <svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M14,2H6A2,2 0 0,0 4,4V20A2,2 0 0,0 6,22H18A2,2 0 0,0 20,20V8L14,2M18,20H6V4H13V9H18V20Z"/>
+                                </svg>
+                                Export
+                            </button>
+                            <button class="btn btn--sm btn--outline btn-clear" id="clear-laps-btn" title="Clear all laps (C)">
+                                <svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M19,4H15.5L14.5,3H9.5L8.5,4H5V6H19M6,19A2,2 0 0,0 8,21H16A2,2 0 0,0 18,19V7H6V19Z"/>
+                                </svg>
+                                Clear All
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="lap-container" id="lap-container">
+                        <div class="lap-placeholder" id="lap-placeholder">
+                            <div class="placeholder-icon">
+                                <svg viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M12,20A8,8 0 0,1 4,12A8,8 0 0,1 12,4A8,8 0 0,1 20,12A8,8 0 0,1 12,20M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2M12,7V13L16.25,15.15L17.15,13.65L13.75,12.1V7H12Z"/>
+                                </svg>
+                            </div>
+                            <p>No lap times recorded yet</p>
+                            <p class="placeholder-hint">Click "Lap" while running to record times</p>
+                        </div>
+                        
+                        <div class="lap-list" id="lap-list"></div>
+                    </div>
+                </div>
+
+                <!-- Keyboard Shortcuts -->
+                <div class="shortcuts" id="shortcuts">
+                    <div class="shortcuts-header" id="shortcuts-toggle">
+                        <span>Keyboard Shortcuts</span>
+                        <svg class="shortcuts-icon" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M7.41,8.58L12,13.17L16.59,8.58L18,10L12,16L6,10L7.41,8.58Z"/>
+                        </svg>
+                    </div>
+                    <div class="shortcuts-content" id="shortcuts-content">
+                        <div class="shortcut-item">
+                            <kbd>Space</kbd>
+                            <span>Start / Pause</span>
+                        </div>
+                        <div class="shortcut-item">
+                            <kbd>L</kbd>
+                            <span>Record Lap</span>
+                        </div>
+                        <div class="shortcut-item">
+                            <kbd>R</kbd>
+                            <span>Reset</span>
+                        </div>
+                        <div class="shortcut-item">
+                            <kbd>C</kbd>
+                            <span>Clear Laps</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Notification Container -->
+        <div class="notification-container" id="notification-container"></div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
