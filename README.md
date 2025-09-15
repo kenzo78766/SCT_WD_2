@@ -1,3 +1,5 @@
+https://kenzo78766.github.io/SCT_WD_2/
+
 # Interactive Stopwatch Application
 
 A precision stopwatch web application with lap timing, statistics tracking, and modern UI design, developed as part of an internship project at **SkillCraft Technology**.
